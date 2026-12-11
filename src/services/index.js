@@ -16,3 +16,24 @@ export const providerService = {
 export const serviceCatalog = {
   list: (params) => api.get('/services', { params }).then(unwrap),
 };
+
+
+
+export const portfolioService = {
+  getMyPortfolio: () =>
+    api.get("/portfolios/my-portfolio").then(unwrap),
+
+  create: (payload) =>
+    api.post("/portfolios", payload).then(unwrap),
+
+  update: (portfolioId, payload) =>
+    api.patch(`/portfolios/${portfolioId}`, payload).then(unwrap),
+
+  delete: (portfolioId) =>
+    api.delete(`/portfolios/${portfolioId}`).then(unwrap),
+
+  getProviderPortfolio: (providerId) =>
+    api.get(`/portfolios/provider/${providerId}`).then(unwrap),
+};
+
+
