@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { portfolioService } from "../services";
 import { errorMessage } from "../services/api";
+import { Link } from "react-router-dom";
 
 export default function ProviderPortfolio() {
   const fileInputRef = useRef(null);
@@ -142,7 +143,7 @@ export default function ProviderPortfolio() {
 
   const handleDelete = async (portfolioId) => {
     const confirmed = window.confirm(
-      "Are you sure you want to delete this portfolio item?"
+      "Are you sure you want to delete this portfolio item?",
     );
 
     if (!confirmed) return;
@@ -153,9 +154,7 @@ export default function ProviderPortfolio() {
     try {
       await portfolioService.delete(portfolioId);
 
-      setItems((current) =>
-        current.filter((item) => item._id !== portfolioId)
-      );
+      setItems((current) => current.filter((item) => item._id !== portfolioId));
 
       setSuccess("Portfolio item deleted successfully.");
 
@@ -174,22 +173,18 @@ export default function ProviderPortfolio() {
           Provider dashboard
         </p>
 
-        <h1 className="mt-2 text-3xl font-bold text-gray-900">
-          My Portfolio
-        </h1>
+        <h1 className="mt-2 text-3xl font-bold text-gray-900">My Portfolio</h1>
 
         <p className="mt-2 max-w-2xl text-gray-600">
-          Showcase your previous work to help potential clients understand
-          your skills and the quality of your services.
+          Showcase your previous work to help potential clients understand your
+          skills and the quality of your services.
         </p>
       </div>
 
       {(error || success) && (
         <div
           className={`rounded-xl p-4 text-sm ${
-            error
-              ? "bg-red-50 text-red-700"
-              : "bg-emerald-50 text-emerald-700"
+            error ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-700"
           }`}
         >
           {error || success}
@@ -318,9 +313,7 @@ export default function ProviderPortfolio() {
       <section>
         <div className="mb-5 flex items-center justify-between">
           <div>
-            <h2 className="text-xl font-semibold text-gray-900">
-              Your work
-            </h2>
+            <h2 className="text-xl font-semibold text-gray-900">Your work</h2>
 
             <p className="mt-1 text-sm text-gray-500">
               {items.length} portfolio {items.length === 1 ? "item" : "items"}
@@ -393,6 +386,31 @@ export default function ProviderPortfolio() {
             ))}
           </div>
         )}
+      </section>
+      <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-6 sm:p-8">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wider text-emerald-700">
+              Next onboarding step
+            </p>
+
+            <h2 className="mt-2 text-xl font-bold text-gray-900">
+              Verify your identity
+            </h2>
+
+            <p className="mt-2 max-w-xl text-sm leading-6 text-gray-600">
+              Your portfolio showcases your work. Now submit a valid identity
+              document so the WhoSabi team can review your provider application.
+            </p>
+          </div>
+
+          <Link
+            to="/dashboard/verification"
+            className="inline-flex shrink-0 items-center justify-center rounded-xl bg-emerald-600 px-6 py-3 font-semibold text-white transition hover:bg-emerald-700"
+          >
+            Continue to Verification →
+          </Link>
+        </div>
       </section>
     </div>
   );

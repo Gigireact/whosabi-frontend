@@ -36,4 +36,11 @@ export const portfolioService = {
     api.get(`/portfolios/provider/${providerId}`).then(unwrap),
 };
 
+export const verificationService = {
+  submit: (formData) =>
+    api.post("/verifications/submit", formData).then(unwrap),
+
+  getMyStatus: () =>
+    api.get("/verifications/my-status").then(unwrap),
+};
 
